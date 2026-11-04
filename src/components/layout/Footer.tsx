@@ -112,7 +112,6 @@ export default async function Footer() {
                 { href: '/mascot-custom', key: 'mascot' },
                 { href: '/gift-plush-custom', key: 'gift' },
                 { href: '/plush-toy-oem', key: 'plushToyOem' },
-                { href: '/custom-plush-manufacturer', key: 'customManufacturer' },
                 { href: '/oem-odm', key: 'oemOdm' },
                 { href: '/stuffed-animal-oem', key: 'stuffedAnimalOem' },
               ].map(({ href, key }) => (

@@ -249,7 +249,7 @@
       "phone": "Nomor Telepon",
       "subject": "Subjek",
       "message": "Pesan",
-      "messagePlaceholder": "Silakan jelaskan kebutuhan Anda, seperti jenis produk, jumlah, jadwal pengiriman, dll.",
+      "messagePlaceholder": "Cantumkan jenis produk, ukuran jadi, jumlah per desain, negara tujuan, dan tanggal penerimaan yang diinginkan. Tambahkan detail kemasan atau tautan desain jika tersedia.",
       "subjects": {
         "oem": "Permintaan OEM Kustom",
         "odm": "Desain dan Pengembangan ODM",
@@ -264,7 +264,8 @@
       "nameRequired": "Silakan masukkan nama Anda",
       "emailRequired": "Silakan masukkan email Anda",
       "emailInvalid": "Silakan masukkan alamat email yang valid",
-      "messageRequired": "Silakan masukkan pesan Anda"
+      "messageRequired": "Silakan masukkan pesan Anda",
+      "submissionFailed": "Kami belum dapat memastikan bahwa pertanyaan Anda telah diterima. Data Anda masih ada di formulir. Silakan coba lagi atau hubungi kami melalui email di bawah ini."
     },
     "success": "Terima kasih atas pesan Anda! Kami akan menghubungi Anda kembali dalam 24 jam.",
     "info": {

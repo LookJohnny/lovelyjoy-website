@@ -249,7 +249,7 @@
       "phone": "Numero di telefono",
       "subject": "Oggetto",
       "message": "Messaggio",
-      "messagePlaceholder": "Descrivete le Vostre esigenze: tipo di prodotto, quantità, tempistiche di consegna, ecc.",
+      "messagePlaceholder": "Indicate il tipo di prodotto, le dimensioni finali, la quantità per modello, il paese di destinazione e la data di consegna desiderata. Aggiungete dettagli sull’imballaggio o un link al design, se disponibili.",
       "subjects": {
         "oem": "Richiesta produzione OEM",
         "odm": "Design e sviluppo ODM",
@@ -264,7 +264,8 @@
       "nameRequired": "Inserite il Vostro nome",
       "emailRequired": "Inserite il Vostro indirizzo e-mail",
       "emailInvalid": "Inserite un indirizzo e-mail valido",
-      "messageRequired": "Inserite il Vostro messaggio"
+      "messageRequired": "Inserite il Vostro messaggio",
+      "submissionFailed": "Non è stato possibile confermare la ricezione della Vostra richiesta. I dati inseriti sono ancora nel modulo. Riprovate oppure contattateci all’indirizzo e-mail qui sotto."
     },
     "success": "Grazie per il Vostro messaggio! Vi risponderemo entro 24 ore.",
     "info": {

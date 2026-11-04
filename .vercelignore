@@ -1,0 +1,10 @@
+# Internal marketing and Search Console evidence are not deployment inputs.
+docs/
+.git/
+.next/
+node_modules/
+.env*
+.vercel/
+*.tsbuildinfo
+.DS_Store
+coverage/

@@ -1,35 +1,32 @@
 import type { MetadataRoute } from "next";
 import { products } from "@/data/products";
-import { posts } from "@/data/posts";
+import { getPostIndexableLocales, posts } from "@/data/posts";
 import { cases } from "@/data/cases";
 import { authors } from "@/data/authors";
+import { procurementServices } from "@/data/procurement";
 import { HREFLANG_MAP, INDEXABLE_LOCALES } from "@/lib/seo";
 
 const BASE_URL = "https://lovelyjoy.cn";
 
-// Real last-modified dates per route, derived from `git log -1 --format=%as`
-// on each page directory (2026-08-04). 97% of URLs previously had no lastmod,
-// so Google had no freshness signal to prioritize recrawls. Update the date
-// here when a page's content meaningfully changes (or regenerate from git).
+// Update only when the route's content meaningfully changes, not on each build.
 const ROUTE_LASTMOD: Record<string, string> = {
-  "": "2026-08-04", // homepage — touched this release
+  "": "2026-09-10",
   "/products": "2026-07-28",
-  "/oem-odm": "2026-08-04",
-  "/about": "2026-08-04",
+  "/oem-odm": "2026-09-08",
+  "/about": "2026-09-08",
   "/faq": "2026-07-28",
-  "/contact": "2026-07-28",
-  "/rfq-template": "2026-07-28",
-  "/blog": "2026-07-30",
+  "/contact": "2026-09-08",
+  "/rfq-template": "2026-09-10",
+  "/blog": "2026-09-10",
   "/plush-toy-oem": "2026-08-04",
-  "/custom-plush-manufacturer": "2026-08-04",
   "/factory-capability": "2026-08-04",
-  "/safety-certifications": "2026-07-28",
+  "/safety-certifications": "2026-09-08",
   "/plush-toy-manufacturer": "2026-08-04",
   "/yiwu-plush-factory": "2026-08-04",
-  "/mascot-custom": "2026-08-04",
-  "/gift-plush-custom": "2026-08-04",
-  "/stuffed-animal-oem": "2026-08-04",
-  "/oem-plush-manufacturer": "2026-08-04",
+  "/mascot-custom": "2026-09-08",
+  "/gift-plush-custom": "2026-09-08",
+  "/stuffed-animal-oem": "2026-09-08",
+  "/oem-plush-manufacturer": "2026-09-10",
   "/cases": "2026-07-30",
 };
 // products.ts / cases.ts data files' last content commits.
@@ -37,9 +34,9 @@ const PRODUCTS_LASTMOD = "2026-06-26";
 const CASES_LASTMOD = "2026-08-04";
 const AUTHORS_LASTMOD = "2026-07-28";
 
-function buildLanguages(path: string): Record<string, string> {
+function buildLanguages(path: string, locales: readonly string[] = INDEXABLE_LOCALES): Record<string, string> {
   const languages: Record<string, string> = {};
-  for (const l of INDEXABLE_LOCALES) {
+  for (const l of locales) {
     // Keep sitemap alternates identical to the indexable <head> alternates.
     languages[HREFLANG_MAP[l] ?? l] = `${BASE_URL}/${l}${path}`;
   }
@@ -58,7 +55,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/rfq-template",
     "/blog",
     "/plush-toy-oem",
-    "/custom-plush-manufacturer",
     "/factory-capability",
     "/safety-certifications",
     "/plush-toy-manufacturer",
@@ -99,7 +95,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       entries.push({
         url: `${BASE_URL}/${locale}${path}`,
         lastModified: new Date(post.modifiedDate ?? post.date),
-        alternates: { languages: buildLanguages(path) },
+        alternates: { languages: buildLanguages(path, getPostIndexableLocales(post)) },
       });
     }
 
@@ -108,7 +104,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       const path = `/cases/${c.slug}`;
       entries.push({
         url: `${BASE_URL}/${locale}${path}`,
-        lastModified: new Date(CASES_LASTMOD),
+        lastModified: new Date(procurementServices.some((service) => service.caseSlugs.some((slug) => slug === c.slug)) ? "2026-09-08" : CASES_LASTMOD),
         alternates: { languages: buildLanguages(path) },
       });
     }
@@ -120,6 +116,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
         url: `${BASE_URL}/${locale}${path}`,
         lastModified: new Date(AUTHORS_LASTMOD),
         alternates: { languages: buildLanguages(path) },
+      });
+    }
+  }
+
+  // A translated article can be indexable even while that locale's older blog
+  // archive remains an English fallback. Add only genuinely localized posts.
+  for (const post of posts) {
+    const path = `/blog/${post.slug}`;
+    const localizedLocales = getPostIndexableLocales(post);
+    for (const locale of localizedLocales.filter((item) => !INDEXABLE_LOCALES.includes(item as (typeof INDEXABLE_LOCALES)[number]))) {
+      entries.push({
+        url: `${BASE_URL}/${locale}${path}`,
+        lastModified: new Date(post.modifiedDate ?? post.date),
+        alternates: { languages: buildLanguages(path, localizedLocales) },
       });
     }
   }

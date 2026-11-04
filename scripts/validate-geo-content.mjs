@@ -1,15 +1,16 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 
 import { readFile } from "node:fs/promises";
+import { validateGeoProfile } from './validate-geo-profile.mjs';
 
 const checks = [
   {
-    file: "public/llms-full.txt",
-    mustContain: "In-house design team: 50+ professional designers and pattern makers",
+    file: "src/data/company-facts.ts",
+    mustContain: "designTeam: 50",
     reason: "the public company profile must use the agreed design-team figure",
   },
   {
-    file: "public/llms-full.txt",
+    file: "src/data/geo-profile.ts",
     mustNotContain: "15+ professional designers",
     reason: "the old conflicting design-team figure must not return",
   },
@@ -64,3 +65,4 @@ if (failures.length) {
 }
 
 console.log(`GEO content validation passed (${checks.length} checks).`);
+await validateGeoProfile(process.argv.find(arg => /^https?:\/\//.test(arg)));

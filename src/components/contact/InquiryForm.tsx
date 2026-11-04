@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { CheckCircle, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -28,7 +28,11 @@ interface FormErrors {
 
 const SUBJECT_KEYS = ["oem", "odm", "wholesale", "sample", "other"] as const;
 
-export default function InquiryForm() {
+export default function InquiryForm({
+  moq,
+}: {
+  moq: { label: string; value: string };
+}) {
   const t = useTranslations("contact");
 
   const [formData, setFormData] = useState<FormData>({
@@ -42,6 +46,8 @@ export default function InquiryForm() {
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [submitFailed, setSubmitFailed] = useState(false);
+  const submissionInFlight = useRef(false);
 
   function validate(): FormErrors {
     const errs: FormErrors = {};
@@ -61,13 +67,18 @@ export default function InquiryForm() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (submissionInFlight.current) return;
 
+    setSubmitFailed(false);
     const validationErrors = validate();
     setErrors(validationErrors);
 
     if (Object.keys(validationErrors).length > 0) return;
 
+    submissionInFlight.current = true;
     setIsSubmitting(true);
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 20_000);
 
     try {
       let attribution: LeadAttribution | null = null;
@@ -82,15 +93,22 @@ export default function InquiryForm() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...formData, attribution }),
+        signal: controller.signal,
       });
 
-      if (res.ok) {
+      const result = await res.json();
+      if (res.ok && result?.success === true) {
         setIsSuccess(true);
+      } else {
+        setSubmitFailed(true);
       }
     } catch {
-      // silently handle for now
-      console.error("Failed to submit contact form");
+      // A timeout does not prove delivery failed, so keep the draft and
+      // explain that delivery could not be confirmed instead of claiming it.
+      setSubmitFailed(true);
     } finally {
+      window.clearTimeout(timeout);
+      submissionInFlight.current = false;
       setIsSubmitting(false);
     }
   }
@@ -109,7 +127,7 @@ export default function InquiryForm() {
   if (isSuccess) {
     return (
       <ScrollReveal>
-        <div className="flex flex-col items-center justify-center rounded-3xl bg-white p-12 shadow-sm">
+        <div role="status" className="flex flex-col items-center justify-center rounded-3xl bg-white p-12 shadow-sm">
           <div className="flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
             <CheckCircle className="h-8 w-8 text-green-600" />
           </div>
@@ -126,9 +144,14 @@ export default function InquiryForm() {
       <form
         onSubmit={handleSubmit}
         className="rounded-3xl bg-white p-8 shadow-sm"
+        aria-busy={isSubmitting}
         noValidate
       >
-        <div className="space-y-6">
+        <dl className="mb-6 rounded-xl bg-bg-sky p-4 text-sm text-brown">
+          <dt className="font-semibold">{moq.label}</dt>
+          <dd className="mt-2 leading-relaxed">{moq.value}</dd>
+        </dl>
+        <fieldset disabled={isSubmitting} className="min-w-0 space-y-6">
           {/* Name */}
           <FloatingInput
             id="name"
@@ -197,10 +220,14 @@ export default function InquiryForm() {
           <div className="relative">
             <textarea
               id="message"
+              name="message"
               value={formData.message}
               onChange={(e) => handleChange("message", e.target.value)}
               rows={5}
               placeholder=" "
+              required
+              aria-invalid={Boolean(errors.message)}
+              aria-describedby={errors.message ? "message-help message-error" : "message-help"}
               className={cn(
                 "peer w-full resize-none rounded-xl border bg-transparent px-4 pb-3 pt-6 text-brown outline-none transition-colors focus:border-sky-brand focus:ring-1 focus:ring-sky-brand",
                 errors.message
@@ -214,10 +241,25 @@ export default function InquiryForm() {
             >
               {t("form.message")} *
             </label>
+            <p id="message-help" className="mt-2 text-sm leading-relaxed text-brown-light">
+              {t("form.messagePlaceholder")}
+            </p>
             {errors.message && (
-              <p className="mt-1 text-sm text-red-500">{errors.message}</p>
+              <p id="message-error" className="mt-1 text-sm text-red-500">{errors.message}</p>
             )}
           </div>
+
+          {submitFailed && (
+            <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+              <p>{t("errors.submissionFailed")}</p>
+              <a
+                href={`mailto:${t("info.email")}`}
+                className="mt-2 inline-block break-all font-semibold underline underline-offset-4"
+              >
+                {t("info.email")}
+              </a>
+            </div>
+          )}
 
           {/* Submit */}
           <Button
@@ -236,7 +278,7 @@ export default function InquiryForm() {
               t("submit")
             )}
           </Button>
-        </div>
+        </fieldset>
       </form>
     </ScrollReveal>
   );
@@ -265,10 +307,14 @@ function FloatingInput({
     <div className="relative">
       <input
         id={id}
+        name={id}
         type={type}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder=" "
+        required={required}
+        aria-invalid={Boolean(error)}
+        aria-describedby={error ? `${id}-error` : undefined}
         className={cn(
           "peer w-full rounded-xl border bg-transparent px-4 pb-2.5 pt-5 text-brown outline-none transition-colors focus:border-sky-brand focus:ring-1 focus:ring-sky-brand",
           error ? "border-red-400" : "border-brown/20",
@@ -280,7 +326,7 @@ function FloatingInput({
       >
         {label} {required && "*"}
       </label>
-      {error && <p className="mt-1 text-sm text-red-500">{error}</p>}
+      {error && <p id={`${id}-error`} className="mt-1 text-sm text-red-500">{error}</p>}
     </div>
   );
 }

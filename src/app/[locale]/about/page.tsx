@@ -13,6 +13,9 @@ import ScrollReveal from "@/components/ui/ScrollReveal";
 import Button from "@/components/ui/Button";
 import { Link } from "@/i18n/navigation";
 import { Shield, ArrowRight } from "lucide-react";
+import CompanyProfile from '@/components/trust/CompanyProfile';
+import { getGeoProfile } from '@/data/geo-profile';
+import { COMPANY_FACTS } from '@/data/company-facts';
 
 // --------------- Static Params ---------------
 
@@ -33,7 +36,7 @@ export async function generateMetadata({
 
   return {
     title: `${t("title")} | ${meta("title")}`,
-    description: t("story.content"),
+    description: getGeoProfile(locale).identity,
     alternates: buildAlternates(locale, '/about'),
   };
 }
@@ -71,15 +74,7 @@ export default async function AboutPage({
     },
   ];
 
-  // Certification list
-  const certifications: string[] = [
-    t("certifications.list.0"),
-    t("certifications.list.1"),
-    t("certifications.list.2"),
-    t("certifications.list.3"),
-    t("certifications.list.4"),
-    t("certifications.list.5"),
-  ];
+  const profile = getGeoProfile(locale);
 
   // Company journey — only the 2003 founding carries a specific year; growth
   // stages are framed generically (no invented milestone dates).
@@ -102,15 +97,15 @@ export default async function AboutPage({
       period: isZh ? "成长阶段" : "Growth",
       title: isZh ? "走向全球市场" : "Going global",
       desc: isZh
-        ? "二十多年间，产品逐步出口至全球70多个国家和地区，并通过BSCI、ISO 9001等国际认证，成为CVS、Burlington、Kellytoy、Build-A-Bear、Miniso国际、凯蓝等品牌的长期供应商。"
-        : "Over two decades, exports expanded to more than 70 countries and regions, backed by international certifications such as BSCI and ISO 9001, with long-term programs for brands including CVS, Burlington, Kellytoy, Build-A-Bear, Miniso International, and The Green Party.",
+        ? "随着业务发展，生产服务覆盖零售、礼品、品牌角色和私贴牌等采购场景。具体客户资料、项目展示权限及适用工厂文件，需要按采购项目核验。"
+        : "Manufacturing services expanded across retail, gifting, brand characters and private-label sourcing. Verify customer references, permission to share project materials and applicable factory documents for the specific procurement project.",
     },
     {
       period: isZh ? "今天" : "Today",
       title: isZh ? "综合性毛绒玩具企业" : "A comprehensive plush toy enterprise",
       desc: isZh
-        ? "如今工厂占地20000平方米，拥有300多名熟练工人和50多名专业设计师，月产能超过80万件，集研发设计、生产制造、品牌运营于一体。"
-        : "Today the factory covers 20,000 square meters with 300+ skilled workers and 50+ professional designers, produces over 800,000 plush toys per month, and integrates R&D design, manufacturing, and brand operations under one roof.",
+        ? `网站公布厂房面积 ${COMPANY_FACTS.factoryAreaSqm.toLocaleString('en-US')} 平方米，团队包括 ${COMPANY_FACTS.skilledWorkers}+ 工人及 ${COMPANY_FACTS.designTeam}+ 设计与打版人员，月产能 ${COMPANY_FACTS.monthlyCapacity.toLocaleString('en-US')}+ 件。产能不等于实际月产量或当前可用排期，请按项目确认。`
+        : `Published figures are ${COMPANY_FACTS.factoryAreaSqm.toLocaleString('en-US')} sqm of factory space, ${COMPANY_FACTS.skilledWorkers}+ workers, ${COMPANY_FACTS.designTeam}+ designers and pattern makers, and monthly capacity of ${COMPANY_FACTS.monthlyCapacity.toLocaleString('en-US')}+ pieces. Capacity is not actual monthly output or current availability; confirm the schedule for your project.`,
     },
   ];
 
@@ -120,22 +115,22 @@ export default async function AboutPage({
       name: "OEM",
       title: isZh ? "OEM 代工生产" : "OEM Manufacturing",
       desc: isZh
-        ? "按照客户提供的设计和规格进行生产。从版型工程、面料采购到量产和出口物流，工厂按既定标准精准执行，样品周期7–15个工作日，样品确认后30–45天交付大货。"
-        : "Manufacturing to your exact designs and specifications. From pattern engineering and material sourcing to mass production and export logistics, the factory executes to your standard — samples in 7–15 working days, production in 30–45 days after sample approval.",
+        ? `按确认设计和规格安排版型、面料采购与生产。打样通常为 ${COMPANY_FACTS.sampleLeadTimeZh}，量产通常为${COMPANY_FACTS.productionLeadTimeZh}；测试、包装审批及运输时间需另外规划。`
+        : `Pattern engineering, material sourcing and production follow the approved design and specification. Sampling typically takes ${COMPANY_FACTS.sampleLeadTime}; production typically takes ${COMPANY_FACTS.productionLeadTime}. Allow separately for testing, packaging approval and freight.`,
     },
     {
       name: "ODM",
       title: isZh ? "ODM 原创设计" : "ODM Original Design",
       desc: isZh
-        ? "由50多名设计师组成的自有设计团队，把客户的草图、参考图甚至一句描述转化为可量产的设计和3D渲染图，再打样、迭代直到满意为止。"
-        : "Our in-house team of 50+ designers turns a sketch, reference image, or even a verbal brief into a production-ready design with 3D renderings, then samples and iterates until you are satisfied.",
+        ? `公布的 ${COMPANY_FACTS.designTeam}+ 设计与打版人员团队可围绕草图、参考图或需求说明开展可生产性评估、设计与打样。设计交付物、修改轮次、费用及审批节点以项目书面约定为准。`
+        : `The published team of ${COMPANY_FACTS.designTeam}+ designers and pattern makers supports feasibility review, design and sampling from sketches, references or a brief. Agree on design deliverables, revision rounds, charges and approval milestones in writing.`,
     },
     {
       name: isZh ? "自有品牌" : "Private Label",
       title: isZh ? "自有品牌与包装" : "Private Label & Branded Packaging",
       desc: isZh
-        ? "吊牌、织标、彩盒、手提袋等品牌化包装均可在厂内设计和生产，支持Pantone精准配色，帮助品牌以完整的零售形象上架。"
-        : "Hang tags, woven labels, color boxes, and shopping bags are designed and produced in-house, with precise Pantone color matching — so your plush line arrives retail-ready under your own brand.",
+        ? "可按品牌需求规划吊牌、织标、彩盒与袋装方案。请确认各包装项目的供货方式、色样、允许色差、必要标签信息和最终审批样品。"
+        : "Plan hang tags, woven labels, boxes and bags around your brand requirements. Confirm sourcing arrangements, color references, acceptable color variation, required label information and final approval samples for each packaging item.",
     },
   ];
 
@@ -192,12 +187,15 @@ export default async function AboutPage({
       <Container>
         <Breadcrumb
           locale={locale}
+          currentPath="/about"
           items={[
             { label: nav("home"), href: "/" },
             { label: nav("about") },
           ]}
         />
       </Container>
+
+      <CompanyProfile locale={locale} />
 
       {/* ───── 2. Brand Story ───── */}
       <section className="py-16 md:py-24 bg-white">
@@ -351,23 +349,21 @@ export default async function AboutPage({
       <section className="py-16 md:py-24 bg-bg-warm">
         <Container>
           <SectionHeading
-            title={t("certifications.title")}
+            title={isZh ? "如何核验企业与产品文件" : "How to Verify Business and Product Documents"}
             subtitle={
               isZh
-                ? "通过多项国际权威认证，品质值得信赖"
-                : "Certified by multiple international authorities for trusted quality"
+                ? "区分交易主体、工厂审核、质量体系与具体产品测试"
+                : "Separate business identity, factory audits, quality systems and product testing"
             }
           />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {certifications.map((cert, i) => (
-              <ScrollReveal key={cert} delay={i * 0.08}>
+            {profile.evidence.map((item, i) => (
+              <ScrollReveal key={item.title} delay={i * 0.08}>
                 <div className="flex items-start gap-4 rounded-2xl bg-white p-6 transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5">
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-sky-brand/10">
                     <Shield className="h-6 w-6 text-sky-brand" />
                   </div>
-                  <p className="text-base font-medium text-brown leading-snug pt-2">
-                    {cert}
-                  </p>
+                  <div><h3 className="pt-2 font-semibold text-brown">{item.title}</h3><p className="mt-3 text-sm leading-relaxed text-brown-light">{item.text}</p></div>
                 </div>
               </ScrollReveal>
             ))}
@@ -376,8 +372,9 @@ export default async function AboutPage({
             <div className="mx-auto mt-12 max-w-3xl">
               <p className="text-base leading-relaxed text-brown-light">
                 {isZh
-                  ? "认证只是底线，日常执行才是关键。每张订单都要经过五道质检工序：来料检验（IQC）、首件检验（FAI）、过程检验（IPQC）、100%成品检验（FQC）和出货前检验（OQC）。我们相信长期合作而非一锤子买卖——报价透明、成本明细清晰，起订量按尺寸分档：20cm以下3,600件，20–35cm 2,400件，35–50cm 1,200件，50cm以上800件，样品费在首个大货订单中抵扣。"
-                  : "Certifications set the baseline; daily execution is what keeps quality consistent. Every order runs through our 5-stage quality control process — incoming material inspection (IQC), first article inspection (FAI), in-process checks (IPQC), 100% final product inspection (FQC), and outgoing pre-shipment inspection (OQC). We also believe in long-term partnerships over one-off transactions: transparent pricing with clear cost breakdowns, size-tiered MOQs published upfront (3,600 pcs for plush under 20 cm, 2,400 pcs for 20–35 cm, 1,200 pcs for 35–50 cm, and 800 pcs for plush over 50 cm), and sample costs deducted from your first production order."}
+                  ? "请在下单前索取适用于本项目的文件，并确认报告范围、有效信息、检验标准及责任分工。具体标准的说明与官方来源见产品安全及文件指引。"
+                  : "Request documents applicable to your project before ordering. Confirm report scope, current records, inspection criteria and responsibilities. See the product-safety and documentation guide for explanations and official sources."}
+                {' '}<Link href="/safety-certifications" className="font-semibold underline underline-offset-4">{isZh ? '查看文件指引' : 'Read the documentation guide'}</Link>
               </p>
             </div>
           </ScrollReveal>

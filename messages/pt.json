@@ -249,7 +249,7 @@
       "phone": "Telefone",
       "subject": "Assunto",
       "message": "Mensagem",
-      "messagePlaceholder": "Por favor, descreva seus requisitos, como tipo de produto, quantidade, prazo de entrega, etc.",
+      "messagePlaceholder": "Informe o tipo de produto, tamanho final, quantidade por modelo, país de destino e data de entrega desejada. Inclua detalhes da embalagem ou um link do design, se disponíveis.",
       "subjects": {
         "oem": "Consulta OEM Personalizado",
         "odm": "Design e Desenvolvimento ODM",
@@ -264,7 +264,8 @@
       "nameRequired": "Por favor, insira seu nome",
       "emailRequired": "Por favor, insira seu e-mail",
       "emailInvalid": "Por favor, insira um endereço de e-mail válido",
-      "messageRequired": "Por favor, insira sua mensagem"
+      "messageRequired": "Por favor, insira sua mensagem",
+      "submissionFailed": "Não foi possível confirmar a entrega da sua consulta. Seus dados continuam no formulário. Tente novamente ou entre em contato pelo e-mail abaixo."
     },
     "success": "Obrigado pela sua mensagem! Retornaremos em até 24 horas.",
     "info": {

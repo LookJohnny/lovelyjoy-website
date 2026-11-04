@@ -1,14 +1,13 @@
 import type { MetadataRoute } from "next";
 
-// Major search + AI/answer-engine crawlers are explicitly welcomed. Naming them
-// (rather than relying only on the `*` wildcard) is a clear opt-in signal that
-// AI search platforms reward, and it future-proofs against any tightening of
-// default policies. All share the same allow/disallow as the wildcard rule.
+// Preserve the site's existing crawler permissions. Search, training and
+// user-triggered retrieval have different controls; listing a bot is not a
+// ranking bonus. Do not change training permissions as an SEO side effect.
 const ALLOWED_BOTS = [
   "Googlebot",
   "Bingbot",
-  "Google-Extended", // Google Gemini / AI training + AI Overviews grounding
-  "GPTBot", // OpenAI / ChatGPT
+  "Google-Extended", // Gemini training/grounding control, not Google Search
+  "GPTBot", // OpenAI model training; independent of ChatGPT Search
   "OAI-SearchBot", // ChatGPT Search
   "ChatGPT-User", // ChatGPT live browsing on user request
   "ClaudeBot", // Anthropic Claude

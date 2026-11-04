@@ -137,11 +137,11 @@
     "subtitle": "From concept to finished product, full-chain professional customization",
     "metadata": {
       "title": "OEM vs ODM Plush Toy Manufacturing: Differences & How to Choose - LovelyJoy",
-      "description": "OEM vs ODM for plush toys explained: who owns the design, MOQ and cost differences, sampling and production timelines, and how to pick the right model for your brand's stage."
+      "description": "Compare OEM and ODM plush development: design responsibilities, size-tiered MOQ, sample approvals, production planning and documents to verify before ordering."
     },
     "cta": {
-      "title": "From Idea to Perfect Product",
-      "subtitle": "Whatever creative vision you have, we can help bring it to life",
+      "title": "Plan Your Plush Development Project",
+      "subtitle": "Share your concept, size, quantities and destination for a feasibility review",
       "button": "Contact Us Now"
     },
     "steps": [
@@ -155,19 +155,19 @@
       },
       {
         "title": "Sample Confirmation",
-        "description": "Creating physical samples with iterative adjustments until your requirements are fully met"
+        "description": "Review physical samples against the agreed specification; confirm revision rounds, charges and approval milestones"
       },
       {
         "title": "Material Sourcing",
-        "description": "Carefully selected premium fabrics and fillings, ensuring safety and compliance with international standards"
+        "description": "Confirm fabric and fill composition, availability, samples and applicable testing for the intended age and market"
       },
       {
         "title": "Mass Production",
-        "description": "Digital production management system with precise quality control at every stage"
+        "description": "Approve the specification, material readiness and production slot before starting the agreed manufacturing plan"
       },
       {
         "title": "Quality Inspection",
-        "description": "End-to-end quality control with rigorous testing for every single product"
+        "description": "Agree inspection items, sampling or full-check scope, acceptance criteria and release records; laboratory testing is planned separately"
       },
       {
         "title": "Packaging & Shipping",
@@ -249,7 +249,7 @@
       "phone": "Phone Number",
       "subject": "Subject",
       "message": "Message",
-      "messagePlaceholder": "Please describe your requirements, such as product type, quantity, delivery timeline, etc.",
+      "messagePlaceholder": "Include product type, finished size, quantity per design, destination country and required delivery date. Add packaging details or a link to your design if available.",
       "subjects": {
         "oem": "OEM Custom Inquiry",
         "odm": "ODM Design & Development",
@@ -264,7 +264,8 @@
       "nameRequired": "Please enter your name",
       "emailRequired": "Please enter your email",
       "emailInvalid": "Please enter a valid email address",
-      "messageRequired": "Please enter your message"
+      "messageRequired": "Please enter your message",
+      "submissionFailed": "We could not confirm delivery of your inquiry. Your details are still here. Please try again or email us using the address below."
     },
     "success": "Thank you for your message! We will get back to you within 24 hours.",
     "info": {

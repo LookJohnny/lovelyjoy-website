@@ -7,6 +7,7 @@ import Breadcrumb from "@/components/ui/Breadcrumb";
 import Button from "@/components/ui/Button";
 import InquiryForm from "@/components/contact/InquiryForm";
 import ContactInfo from "@/components/contact/ContactInfo";
+import { getSourcingCopy } from "@/data/sourcing-i18n";
 import { FileSpreadsheet } from "lucide-react";
 
 export async function generateStaticParams() {
@@ -37,6 +38,7 @@ export default async function ContactPage({
   const isZh = locale === "zh";
   const t = await getTranslations("contact");
   const nav = await getTranslations("nav");
+  const moq = getSourcingCopy(locale).cards[0];
 
   return (
     <>
@@ -84,7 +86,7 @@ export default async function ContactPage({
                 </p>
               </div>
             </div>
-            <Button href={`/${locale}/rfq-template`} variant="outline" size="sm">
+            <Button href="/rfq-template" data-rfq-link="template" variant="outline" size="sm">
               {isZh ? "查看询价模板" : "Open RFQ template"}
             </Button>
           </div>
@@ -96,7 +98,7 @@ export default async function ContactPage({
         <Container>
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
             {/* Left: Inquiry Form */}
-            <InquiryForm />
+            <InquiryForm moq={moq} />
 
             {/* Right: Contact Info */}
             <ContactInfo />

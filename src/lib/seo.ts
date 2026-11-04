@@ -41,8 +41,16 @@ export function isIndexableLocale(
 }
 
 export function buildAlternates(locale: string, path: string = '') {
+  return buildLocalizedAlternates(locale, path, INDEXABLE_LOCALES);
+}
+
+export function buildLocalizedAlternates(
+  locale: string,
+  path: string,
+  localizedLocales: readonly string[],
+) {
   const languages: Record<string, string> = {};
-  for (const l of INDEXABLE_LOCALES) {
+  for (const l of localizedLocales) {
     languages[HREFLANG_MAP[l] ?? l] = `/${l}${path}`;
   }
   // Non-indexable locale routes contain English fallback content, so their
@@ -50,7 +58,7 @@ export function buildAlternates(locale: string, path: string = '') {
   // duplicate self-canonical cluster. x-default follows the same target.
   languages['x-default'] = `/en${path}`;
   return {
-    canonical: `/${isIndexableLocale(locale) ? locale : 'en'}${path}`,
+    canonical: `/${localizedLocales.includes(locale) ? locale : 'en'}${path}`,
     languages,
   };
 }

@@ -67,7 +67,7 @@ export default function Button(props: ButtonProps) {
 
   const classes = cn(baseClasses, variantStyles[variant], sizeStyles[size], className);
 
-  // Render as Next.js Link
+  // Keep page navigation locale-aware, but leave download URLs untouched.
   if ("href" in rest && rest.href !== undefined) {
     const { href, external, ...anchorProps } = rest as ButtonAsLink & { external?: boolean };
 
@@ -80,6 +80,14 @@ export default function Button(props: ButtonProps) {
           rel="noopener noreferrer"
           {...anchorProps}
         >
+          {children}
+        </a>
+      );
+    }
+
+    if (anchorProps.download === true || typeof anchorProps.download === "string") {
+      return (
+        <a href={href} className={classes} {...anchorProps}>
           {children}
         </a>
       );

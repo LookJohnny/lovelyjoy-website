@@ -2,11 +2,11 @@ import Container from "@/components/ui/Container";
 import Button from "@/components/ui/Button";
 import { Package, Clock, Factory, Boxes, ShieldCheck, MapPin } from "lucide-react";
 import { getSourcingCopy } from "@/data/sourcing-i18n";
+import { Link } from '@/i18n/navigation';
 
 // B2B "first 15 seconds" panel: the sourcing facts a wholesale/OEM buyer needs
-// before they will send an RFQ. Values mirror the business-confirmed figures
-// already published in /public/llms.txt and are localized to all 14 locales
-// (see src/data/sourcing-i18n.ts).
+// before they will send an RFQ. The summary shares company-published facts
+// with the visible About profile and the plain-text resources.
 // TODO(business): re-confirm the MOQ floor, monthly capacity and lead times
 // before treating any of these as contractual commitments.
 
@@ -56,6 +56,7 @@ export default function SourcingEssentials({ locale }: { locale: string }) {
         {t.citable && (
           <p className="mx-auto mt-8 max-w-3xl text-sm leading-relaxed text-brown/80">
             {t.citable}
+            {' '}<Link href="/about#company-profile" className="font-semibold underline underline-offset-4">{locale === 'zh' ? '企业资料与采购问答' : 'Company facts and sourcing answers'}</Link>
           </p>
         )}
 

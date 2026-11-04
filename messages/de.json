@@ -249,7 +249,7 @@
       "phone": "Telefonnummer",
       "subject": "Betreff",
       "message": "Nachricht",
-      "messagePlaceholder": "Bitte beschreiben Sie Ihre Anforderungen, z. B. Produkttyp, Menge, Lieferzeitrahmen usw.",
+      "messagePlaceholder": "Bitte nennen Sie Produkttyp, fertige Größe, Stückzahl pro Design, Zielland und gewünschten Liefertermin. Ergänzen Sie nach Möglichkeit Verpackungsdetails oder einen Link zu Ihrem Design.",
       "subjects": {
         "oem": "OEM-Fertigungsanfrage",
         "odm": "ODM Design & Entwicklung",
@@ -264,7 +264,8 @@
       "nameRequired": "Bitte geben Sie Ihren Namen ein",
       "emailRequired": "Bitte geben Sie Ihre E-Mail-Adresse ein",
       "emailInvalid": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
-      "messageRequired": "Bitte geben Sie Ihre Nachricht ein"
+      "messageRequired": "Bitte geben Sie Ihre Nachricht ein",
+      "submissionFailed": "Der Eingang Ihrer Anfrage konnte nicht bestätigt werden. Ihre Angaben stehen weiterhin im Formular. Bitte versuchen Sie es erneut oder schreiben Sie uns an die unten stehende E-Mail-Adresse."
     },
     "success": "Vielen Dank für Ihre Nachricht! Wir werden uns innerhalb von 24 Stunden bei Ihnen melden.",
     "info": {
