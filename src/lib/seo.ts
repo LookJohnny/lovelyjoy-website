@@ -69,8 +69,8 @@ export const SITE = {
   legalName: 'Yiwu Lebadi Toy Factory',
   foundingDate: String(COMPANY_FACTS.foundedYear),
   email: 'info@lovelyjoytoy.com',
-  phone: '+86-15957988866',
-  whatsapp: '+1-626-586-7567',
+  phone: '+86-150-5867-4776',
+  whatsapp: '+86-150-5867-4776',
   address: {
     street: 'No.8 Siyuan Road, Niansan Li',
     city: 'Yiwu',

@@ -330,7 +330,7 @@ export default async function StuffedAnimalOemPage({
               </Button>
             </div>
             <p className="mt-4 text-sm text-white/60">
-              Email: info@lovelyjoytoy.com · WhatsApp: +1 (626) 586 7567
+              Email: info@lovelyjoytoy.com · WhatsApp: +86 150 5867 4776
             </p>
           </div>
         </Container>

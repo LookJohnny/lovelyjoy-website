@@ -432,8 +432,8 @@ export default async function FactoryCapabilityPage({
             </div>
             <p className="mt-4 text-sm text-white/60">
               {isZh
-                ? "地址: 浙江省义乌市廿三里思源路8号 | 电话: +86 15957988866"
-                : "Address: No.8 Siyuan Road, Niansan Li, Yiwu, Zhejiang, China | Phone: +86 15957988866"}
+                ? "地址: 浙江省义乌市廿三里思源路8号 | 电话: +86 150 5867 4776"
+                : "Address: No.8 Siyuan Road, Niansan Li, Yiwu, Zhejiang, China | Phone: +86 150 5867 4776"}
             </p>
           </div>
         </Container>
