@@ -262,8 +262,8 @@ export default async function YiwuPlushFactoryPage({ params }: { params: Promise
             </div>
             <p className="mt-4 text-sm text-white/60">
               {isZh
-                ? "邮箱: info@lovelyjoytoy.com · WhatsApp: +1 (626) 586 7567"
-                : "Email: info@lovelyjoytoy.com · WhatsApp: +1 (626) 586 7567"}
+                ? "邮箱: info@lovelyjoytoy.com · WhatsApp: +86 150 5867 4776"
+                : "Email: info@lovelyjoytoy.com · WhatsApp: +86 150 5867 4776"}
             </p>
           </div>
         </Container>

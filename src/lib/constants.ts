@@ -25,7 +25,6 @@ export const NAV_LINKS: NavLink[] = [
       { tKey: "servicesLinks.plushManufacturer", href: "/plush-toy-manufacturer" },
       { tKey: "servicesLinks.plushToyOem", href: "/plush-toy-oem" },
       { tKey: "servicesLinks.oemOdm", href: "/oem-odm" },
-      { tKey: "servicesLinks.customManufacturer", href: "/custom-plush-manufacturer" },
       { tKey: "servicesLinks.stuffedAnimalOem", href: "/stuffed-animal-oem" },
       { tKey: "servicesLinks.mascot", href: "/mascot-custom" },
       { tKey: "servicesLinks.gift", href: "/gift-plush-custom" },
@@ -59,8 +58,8 @@ export const SOCIAL_LINKS: SocialLink[] = [];
 
 export const CONTACT_INFO = {
   email: "info@lovelyjoytoy.com",
-  phone: "+86 15957988866",
-  whatsapp: "+1 (626) 586 7567",
+  phone: "+86 150 5867 4776",
+  whatsapp: "+86 150 5867 4776",
   address: {
     en: "No.8 Siyuan Road, Niansan Li, Yiwu, Zhejiang, China",
     cn: "浙江省义乌市廿三里思源路8号",

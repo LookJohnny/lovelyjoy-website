@@ -6,6 +6,7 @@ import { getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import { cases } from "@/data/cases";
+import { procurementServices } from "@/data/procurement";
 import Container from "@/components/ui/Container";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import Button from "@/components/ui/Button";
@@ -71,10 +72,9 @@ function CaseStudyJsonLd({
     headline: title,
     description: summary,
     image: `${SITE.url}${caseStudy.image}`,
-    // Case studies went live 2026-04-16 (git 498f6c4) and were enriched with
-    // metrics/regions on 2026-06-13 (git 03c7e4b) — real dates, not invented.
+    // Only cases receiving the new procurement links get the later modified date.
     datePublished: "2026-04-16",
-    dateModified: "2026-06-13",
+    dateModified: procurementServices.some((service) => service.caseSlugs.some((slug) => slug === caseStudy.slug)) ? "2026-09-08" : "2026-06-13",
     // Carry @id so crawlers merge these nodes with the canonical Organization
     // declared on the homepage instead of creating disconnected duplicates.
     author: { "@type": "Organization", "@id": ORG_ID, name: SITE.name, url: SITE.url },
@@ -127,6 +127,7 @@ export default async function CaseDetailPage({
   const outcome = isZh ? c.outcomeZh : c.outcomeEn;
 
   const related = cases.filter((x) => x.slug !== c.slug).slice(0, 3);
+  const relatedServices = procurementServices.filter((service) => service.caseSlugs.some((slug) => slug === c.slug));
 
   const sections = [
     { icon: Target, title: isZh ? "项目范围" : "Project Scope", items: scope },
@@ -268,6 +269,20 @@ export default async function CaseDetailPage({
           </div>
         </Container>
       </section>
+
+      {relatedServices.length > 0 && (
+        <section className="bg-bg-sky py-12" aria-labelledby="related-services-heading">
+          <Container>
+            <h2 id="related-services-heading" className="text-2xl font-bold text-brown">{isZh ? "规划类似采购项目" : "Plan a Similar Sourcing Project"}</h2>
+            <p className="mt-3 text-brown-light">{isZh ? "根据产品用途查看服务范围、询价资料与量产确认重点。" : "Review the service scope, RFQ inputs and production sign-off points for your product."}</p>
+            <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
+              {relatedServices.map((service) => (
+                <li key={service.path}><Link href={service.path} className="font-semibold text-brown underline underline-offset-4">{service.title[isZh ? 'zh' : 'en']}</Link></li>
+              ))}
+            </ul>
+          </Container>
+        </section>
+      )}
 
       {/* Related cases */}
       {related.length > 0 && (

@@ -5,6 +5,7 @@ import { buildAlternates, ORG_ID, SITE, WEBSITE_ID } from "@/lib/seo";
 import Container from "@/components/ui/Container";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import Button from "@/components/ui/Button";
+import BuyerGuides from "@/components/services/BuyerGuides";
 import {
   ArrowRight,
   CheckCircle2,
@@ -245,6 +246,8 @@ Attachments: artwork / references / brand guide`;
         </Container>
       </section>
 
+      <BuyerGuides locale={locale} />
+
       <section className="bg-white py-16 text-center md:py-20">
         <Container>
           <h2 className="text-3xl font-bold text-brown">
@@ -256,7 +259,7 @@ Attachments: artwork / references / brand guide`;
               : "Send the completed template with your artwork. We will confirm missing inputs, applicable testing and quotation scope."}
           </p>
           <div className="mt-7">
-            <Button href={`/${locale}/contact`} size="lg">
+            <Button href="/contact" data-rfq-link="contact" size="lg">
               {isZh ? "提交询价" : "Submit an RFQ"}
               <ArrowRight className="h-5 w-5" />
             </Button>

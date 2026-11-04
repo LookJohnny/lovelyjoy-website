@@ -4,7 +4,7 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
-import { posts } from "@/data/posts";
+import { getPostCopy, posts } from "@/data/posts";
 import Container from "@/components/ui/Container";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 
@@ -33,7 +33,6 @@ export default async function BlogPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const isZh = locale === "zh";
   const t = await getTranslations("blog");
   const nav = await getTranslations("nav");
 
@@ -71,10 +70,9 @@ export default async function BlogPage({
         <Container>
           <div className="grid gap-8 md:grid-cols-2">
             {sortedPosts.map((post) => {
-              const title = isZh ? post.titleCn : post.titleEn;
-              const excerpt = isZh ? post.excerptCn : post.excerptEn;
+              const copy = getPostCopy(post, locale);
               const formattedDate = new Date(post.date).toLocaleDateString(
-                isZh ? "zh-CN" : "en-US",
+                locale === "zh" ? "zh-CN" : locale === "es" ? "es-419" : locale === "pt" ? "pt-BR" : "en-US",
                 { year: "numeric", month: "long", day: "numeric" }
               );
 
@@ -87,7 +85,7 @@ export default async function BlogPage({
                   <div className="relative aspect-[16/9] overflow-hidden">
                     <Image
                       src={post.image}
-                      alt={`${title} — LovelyJoy ${isZh ? "毛绒玩具行业博客" : "plush toy industry blog"}`}
+                      alt={`${copy.title} — LovelyJoy ${locale === "zh" ? "毛绒玩具行业博客" : locale === "es" ? "blog de fabricación de peluches" : locale === "pt" ? "blog de fabricação de pelúcias" : "plush toy industry blog"}`}
                       fill
                       className="object-cover transition-transform duration-300 group-hover:scale-105"
                       sizes="(max-width: 768px) 100vw, 50vw"
@@ -96,10 +94,10 @@ export default async function BlogPage({
                   <div className="p-6">
                     <time className="text-sm text-brown/50">{formattedDate}</time>
                     <h2 className="mt-2 text-xl font-bold text-brown group-hover:text-sky-brand transition-colors duration-200">
-                      {title}
+                      {copy.title}
                     </h2>
                     <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-brown/60">
-                      {excerpt}
+                      {copy.excerpt}
                     </p>
                     <span className="mt-4 inline-block text-sm font-semibold text-sky-brand">
                       {t("readMore")} &rarr;

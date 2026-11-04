@@ -7,6 +7,8 @@ import Breadcrumb from "@/components/ui/Breadcrumb";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Button from "@/components/ui/Button";
 import { Link } from "@/i18n/navigation";
+import ProcurementBrief from "@/components/services/ProcurementBrief";
+import ServiceFaq from "@/components/services/ServiceFaq";
 import { Sparkles, Palette, Package, Shirt, Users, Gift, CheckCircle, Image as ImageIcon } from "lucide-react";
 
 export function generateStaticParams() {
@@ -27,14 +29,14 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
-function FaqJsonLd({ isZh }: { isZh: boolean }) {
+function BuyerFaq({ isZh }: { isZh: boolean }) {
   const faqs = isZh
     ? [
         { q: "只有 Logo 或平面形象，能开发吉祥物毛绒玩具吗？", a: "可以。这是我们最常接的项目类型。客户只需提供 Logo / 2D 角色插画 / 品牌 VI，我们的设计团队会出 3D 效果图、结构拆解、版型样衣图，确认后进入打样。无需客户自己具备玩具设计能力。" },
         { q: "企业吉祥物一般起订量多少？", a: "吉祥物定制与常规产品一致，起订量按尺寸分档：20cm 以下 3,600 件，20–35cm 2,400 件，35–50cm 1,200 件，50cm 以上 800 件（均为每款），下单前公开透明。量大可享批量优惠。" },
         { q: "可以做活动礼品包装吗？", a: "支持。吊牌、品牌标签、OPP 袋、手提袋、彩盒、礼品卡全套可一体开发。常见配置：毛绒公仔 + 品牌吊牌 + 定制礼盒 + 贺卡，适合新品发布会、年会、会员日。" },
         { q: "是否支持多尺寸开发？", a: "支持。常见组合是同一形象做 3 个尺寸：15cm 钥匙扣版（活动伴手礼）、25cm 桌面版（员工礼品）、45cm 大号版（门店摆件）。一次打样可并行开发 2-3 个尺寸。" },
-        { q: "打样和量产周期如何安排？", a: "3D 设计稿 3-5 天，首版样品 10-15 天，修改样 5-7 天，确认后大货 30-45 天。急单可压缩：设计+首样 10 天内，大货 20-25 天（加急费另算）。" },
+        { q: "打样和量产周期如何安排？", a: "常规打样参考 7–15 个工作日，量产参考样品确认后 30–45 天。设计开发、修改、包装确认、测试与运输需另留时间；具体排期和加急可行性须按项目确认。" },
         { q: "能做成衣服/配饰可拆换的吉祥物吗？", a: "可以。我们支持可拆换服装、配件（帽子/眼镜/徽章/围巾）、节日限定 Look。适合长期品牌 IP 运营需要推出季节性内容的场景。" },
       ]
     : [
@@ -42,16 +44,11 @@ function FaqJsonLd({ isZh }: { isZh: boolean }) {
         { q: "What is the typical MOQ for corporate mascots?", a: "Mascot MOQs follow our standard size tiers: 3,600 pcs for plush under 20 cm, 2,400 pcs for 20–35 cm, 1,200 pcs for 35–50 cm, and 800 pcs for plush over 50 cm — per design, published upfront. Large volumes qualify for batch discounts." },
         { q: "Can you do event gift packaging?", a: "Yes. We can develop hang tags, brand labels, poly bags, tote bags, gift boxes, and greeting cards as a set. Common bundle: plush mascot + branded hang tag + custom gift box + greeting card — ideal for product launches, annual meetings, and member days." },
         { q: "Do you support multiple sizes?", a: "Yes. A common combination is one character developed in three sizes: 15 cm keychain (event giveaway), 25 cm desktop (staff gift), 45 cm large (in-store display). One sampling round can cover 2-3 sizes in parallel." },
-        { q: "What are the sample and production timelines?", a: "3D design 3-5 days, first physical sample 10-15 days, revision 5-7 days. After approval, bulk production 30-45 days. Rush: design+first sample within 10 days, bulk in 20-25 days (rush fee applies)." },
+        { q: "What are the sample and production timelines?", a: "Allow 7–15 working days for standard sampling and 30–45 days for production after sample approval. Design development, revisions, packaging approval, testing and freight need separate allowances. Confirm the schedule and any rush feasibility for your specific project." },
         { q: "Can the mascot have removable outfits or accessories?", a: "Yes. We support swappable costumes and accessories (hats, glasses, badges, scarves), plus seasonal or limited-edition looks. Perfect for long-running IP programs that need fresh content each season." },
       ];
 
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-  };
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />;
+  return <ServiceFaq isZh={isZh} faqs={faqs} />;
 }
 
 export default async function MascotCustomPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -86,15 +83,13 @@ export default async function MascotCustomPage({ params }: { params: Promise<{ l
   const processSteps = [
     { num: "01", title: isZh ? "品牌形象输入" : "Brand Asset Input", desc: isZh ? "提供 Logo、2D 角色、品牌色、风格参考。没有 3D 稿完全 OK" : "Share logo, 2D character, brand colors, and style references. No 3D source needed." },
     { num: "02", title: isZh ? "3D 效果图开发" : "3D Rendering", desc: isZh ? "设计师出 3D 效果图、正/侧/背多视图、比例与姿态方案" : "Our designers produce 3D renderings, multi-view projections, and proportion/pose options." },
-    { num: "03", title: isZh ? "打版与首样" : "Patterning & First Sample", desc: isZh ? "10-15 天内寄出实物样品，含品牌色对版与吊牌样张" : "Physical sample in 10-15 days with matched Pantone colors and hang-tag proof." },
+    { num: "03", title: isZh ? "打版与首样" : "Patterning & First Sample", desc: isZh ? "首样通常需 7–15 个工作日，确认面料、品牌色与标签；修改和运输时间另计" : "First sampling typically takes 7–15 working days to review fabric, brand colors and labels; revisions and shipping are separate." },
     { num: "04", title: isZh ? "细节打磨" : "Refinement", desc: isZh ? "调整比例、表情、服饰、手感，直到客户签字确认" : "Iterate on proportion, expression, costume, and touch-feel until signed off." },
     { num: "05", title: isZh ? "量产 + 品牌包装" : "Mass Production + Brand Packaging", desc: isZh ? "30-45 天完成大货，同步产出全套品牌包装物料" : "Bulk production in 30-45 days with all branded packaging produced in parallel." },
   ];
 
   return (
     <>
-      <FaqJsonLd isZh={isZh} />
-
       <section className="bg-gradient-to-br from-beige-brand to-beige-brand-dark py-20 md:py-28">
         <Container>
           <div className="mx-auto max-w-3xl text-center">
@@ -113,6 +108,7 @@ export default async function MascotCustomPage({ params }: { params: Promise<{ l
       <Container>
         <Breadcrumb
           locale={locale}
+          currentPath="/mascot-custom"
           items={[
             { label: nav("home"), href: "/" },
             { label: isZh ? "企业吉祥物定制" : "Corporate Mascot" },
@@ -139,6 +135,8 @@ export default async function MascotCustomPage({ params }: { params: Promise<{ l
           )}
         </p>
       </Container>
+
+      <ProcurementBrief locale={locale} path="/mascot-custom" />
 
       {/* Why */}
       <section className="py-16 md:py-24 bg-white">
@@ -238,6 +236,8 @@ export default async function MascotCustomPage({ params }: { params: Promise<{ l
         </Container>
       </section>
 
+      <BuyerFaq isZh={isZh} />
+
       <section className="py-16 md:py-24 bg-gradient-to-br from-sky-brand to-sky-brand-dark">
         <Container>
           <div className="mx-auto max-w-2xl text-center">
@@ -245,7 +245,7 @@ export default async function MascotCustomPage({ params }: { params: Promise<{ l
               {isZh ? "把品牌形象做成可抱的毛绒" : "Turn Your Brand Into a Plush Fans Will Hold"}
             </h2>
             <p className="mt-4 text-lg text-white/80">
-              {isZh ? "发送 Logo 或 2D 角色，我们 3 天内给出 3D 方案与报价。" : "Send your logo or 2D character — 3D proposal and quote within 3 days."}
+              {isZh ? "发送 Logo 或 2D 角色、每款尺寸与数量，我们将核对开发方案、报价范围与排期。" : "Send your logo or 2D character, finished sizes and quantities per design so we can review development, pricing and scheduling."}
             </p>
             <div className="mt-8">
               <Button href="/contact" variant="secondary" size="lg">
@@ -255,8 +255,8 @@ export default async function MascotCustomPage({ params }: { params: Promise<{ l
             </div>
             <p className="mt-4 text-sm text-white/60">
               {isZh
-                ? "邮箱: info@lovelyjoytoy.com · WhatsApp: +1 (626) 586 7567"
-                : "Email: info@lovelyjoytoy.com · WhatsApp: +1 (626) 586 7567"}
+                ? "邮箱: info@lovelyjoytoy.com · WhatsApp: +86 150 5867 4776"
+                : "Email: info@lovelyjoytoy.com · WhatsApp: +86 150 5867 4776"}
             </p>
           </div>
         </Container>

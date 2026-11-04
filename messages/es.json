@@ -249,7 +249,7 @@
       "phone": "Número de Teléfono",
       "subject": "Asunto",
       "message": "Mensaje",
-      "messagePlaceholder": "Por favor describa sus requisitos, como tipo de producto, cantidad, plazo de entrega, etc.",
+      "messagePlaceholder": "Indique el tipo de producto, tamaño final, cantidad por diseño, país de destino y fecha de entrega deseada. Añada detalles del embalaje o un enlace al diseño si dispone de ellos.",
       "subjects": {
         "oem": "Consulta de OEM Personalizado",
         "odm": "Diseño y Desarrollo ODM",
@@ -264,20 +264,21 @@
       "nameRequired": "Por favor ingrese su nombre",
       "emailRequired": "Por favor ingrese su correo electrónico",
       "emailInvalid": "Por favor ingrese una dirección de correo electrónico válida",
-      "messageRequired": "Por favor ingrese su mensaje"
+      "messageRequired": "Por favor ingrese su mensaje",
+      "submissionFailed": "No pudimos confirmar la entrega de su consulta. Sus datos siguen en el formulario. Inténtelo de nuevo o escríbanos al correo que aparece abajo."
     },
     "success": "¡Gracias por su mensaje! Le responderemos dentro de las próximas 24 horas.",
     "info": {
       "address": "No.8 Siyuan Road, Niansan Li, Yiwu, Zhejiang, China",
       "storeAddress": "4F-84556, Gate 188, Global Digital Trade Center, Yiwu",
       "email": "info@lovelyjoytoy.com",
-      "phone": "+86 15957988866",
+      "phone": "+86 150 5867 4776",
       "wechat": "LovelyJoy_Official",
       "workingHours": "Lun - Sáb 8:00 AM - 6:00 PM (UTC+8)",
       "addressLabel": "Fábrica",
       "storeAddressLabel": "Sala de Exhibición",
       "workingHoursLabel": "Horario de Atención",
-      "whatsapp": "+1 (626) 586 7567"
+      "whatsapp": "+86 150 5867 4776"
     }
   },
   "blog": {

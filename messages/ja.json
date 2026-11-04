@@ -249,7 +249,7 @@
       "phone": "電話番号",
       "subject": "件名",
       "message": "メッセージ",
-      "messagePlaceholder": "ご要望をお聞かせください（製品の種類、数量、納期など）",
+      "messagePlaceholder": "製品の種類、完成サイズ、デザインごとの数量、配送先の国、ご希望の到着日をご記入ください。包装のご要望やデザインへのリンクがあれば、あわせてお知らせください。",
       "subjects": {
         "oem": "OEMカスタムに関するお問い合わせ",
         "odm": "ODMデザイン・開発",
@@ -264,20 +264,21 @@
       "nameRequired": "お名前をご入力ください",
       "emailRequired": "メールアドレスをご入力ください",
       "emailInvalid": "有効なメールアドレスをご入力ください",
-      "messageRequired": "メッセージをご入力ください"
+      "messageRequired": "メッセージをご入力ください",
+      "submissionFailed": "お問い合わせの送信完了を確認できませんでした。入力内容はそのまま残っています。再度お試しいただくか、下記のメールアドレスまでご連絡ください。"
     },
     "success": "お問い合わせいただきありがとうございます。24時間以内にご返信いたします。",
     "info": {
       "address": "中国浙江省義烏市廿三里思源路8号",
       "storeAddress": "義烏市グローバルデジタル貿易センター188号門4F-84556",
       "email": "info@lovelyjoytoy.com",
-      "phone": "+86 15957988866",
+      "phone": "+86 150 5867 4776",
       "wechat": "LovelyJoy_Official",
       "workingHours": "月曜〜土曜 8:00〜18:00（UTC+8）",
       "addressLabel": "工場",
       "storeAddressLabel": "ショールーム",
       "workingHoursLabel": "営業時間",
-      "whatsapp": "+1 (626) 586 7567"
+      "whatsapp": "+86 150 5867 4776"
     }
   },
   "blog": {

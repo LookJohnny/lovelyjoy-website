@@ -1,4 +1,16 @@
+import { buyerGuides } from "./buyer-guides";
+
 // ─── Blog Post Data ─────────────────────────────────────────
+
+export const POST_TRANSLATION_LOCALES = ["es", "pt"] as const;
+export type PostTranslationLocale = (typeof POST_TRANSLATION_LOCALES)[number];
+
+export interface LocalizedBlogCopy {
+  title: string;
+  excerpt: string;
+  content: string;
+  takeaway?: string;
+}
 
 export interface BlogPost {
   slug: string;
@@ -12,9 +24,33 @@ export interface BlogPost {
   modifiedDate?: string;
   category: string;
   image: string;
+  takeawayEn?: string;
+  takeawayCn?: string;
+  relatedSlugs?: string[];
+  servicePath?: string;
+  sources?: { url: string; title: string }[];
+  translations?: Partial<Record<PostTranslationLocale, LocalizedBlogCopy>>;
+}
+
+export function getPostCopy(post: BlogPost, locale: string): LocalizedBlogCopy {
+  const translation = post.translations?.[locale as PostTranslationLocale];
+  if (translation) return translation;
+  if (locale === "zh") {
+    return { title: post.titleCn, excerpt: post.excerptCn, content: post.contentCn, takeaway: post.takeawayCn };
+  }
+  return { title: post.titleEn, excerpt: post.excerptEn, content: post.contentEn, takeaway: post.takeawayEn };
+}
+
+export function getPostIndexableLocales(post: BlogPost): string[] {
+  return ["zh", "en", ...POST_TRANSLATION_LOCALES.filter((locale) => Boolean(post.translations?.[locale]))];
+}
+
+export function isPostIndexableLocale(post: BlogPost, locale: string): boolean {
+  return getPostIndexableLocales(post).includes(locale);
 }
 
 export const posts: BlogPost[] = [
+  ...buyerGuides,
   {
     slug: "how-to-choose-plush-toy-manufacturer",
     titleEn: "How to Choose a Reliable Plush Toy Manufacturer in China",

@@ -1,6 +1,8 @@
 import { setRequestLocale } from 'next-intl/server';
 import HeroCarousel from '@/components/home/HeroCarousel';
 import SourcingEssentials from '@/components/home/SourcingEssentials';
+import ProcurementRoutes from '@/components/home/ProcurementRoutes';
+import BuyerGuides from '@/components/services/BuyerGuides';
 import BrandStory from '@/components/home/BrandStory';
 import CoreAdvantages from '@/components/home/CoreAdvantages';
 import ProductShowcase from '@/components/home/ProductShowcase';
@@ -115,6 +117,8 @@ export default async function HomePage({
       <JsonLd />
       <HeroCarousel />
       <SourcingEssentials locale={locale} />
+      <ProcurementRoutes locale={locale} />
+      <BuyerGuides locale={locale} />
       <CoreAdvantages />
       <BrandStory />
       <ProductShowcase />

@@ -28,7 +28,7 @@ export default function OemOdmTimeline() {
   return (
     <>
       {/* Desktop Timeline */}
-      <div className="hidden md:block">
+      <div className="hidden overflow-x-clip md:block">
         <div className="relative">
           {/* Central vertical line */}
           <div className="absolute left-1/2 top-0 h-full w-0.5 -translate-x-1/2 bg-sky-brand" />

@@ -8,6 +8,8 @@ import Breadcrumb from "@/components/ui/Breadcrumb";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Button from "@/components/ui/Button";
 import SourcingEssentials from "@/components/home/SourcingEssentials";
+import ProcurementBrief from "@/components/services/ProcurementBrief";
+import BuyerGuides from "@/components/services/BuyerGuides";
 import CertificationVerification from "@/components/trust/CertificationVerification";
 import { Link } from "@/i18n/navigation";
 import {
@@ -84,7 +86,7 @@ function JsonLd({ locale }: { locale: string }) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(graph).replace(/</g, '\\u003c') }}
     />
   );
 }
@@ -128,7 +130,7 @@ export default async function OemPlushManufacturerPage({
         />
       </Container>
 
-      {/* 130-170 word SSR intro paragraph (citable) */}
+      {/* Buyer-facing service scope, rendered in the initial HTML. */}
       <section className="py-12 md:py-16 bg-white">
         <Container>
           <div className="mx-auto max-w-3xl text-base leading-relaxed text-brown/80">
@@ -144,6 +146,7 @@ export default async function OemPlushManufacturerPage({
 
       {/* 1. Sourcing Essentials table (reuses the homepage band, localized) */}
       <SourcingEssentials locale={locale} />
+      <ProcurementBrief locale={locale} path={PATH} />
 
       {/* 2. OEM/ODM capabilities */}
       <section className="py-16 md:py-24 bg-white">
@@ -202,7 +205,7 @@ export default async function OemPlushManufacturerPage({
       </section>
 
       {/* 6b. Comparison table — real on-page <table> (question-shaped H2).
-          Mirrors /public/llms.txt, which crawlers of the live site never saw. */}
+          Published procurement conditions and project-specific confirmations. */}
       {copy.comparison && (
         <section className="py-16 md:py-24 bg-white">
           <Container>
@@ -281,6 +284,8 @@ export default async function OemPlushManufacturerPage({
           </Container>
         </section>
       )}
+
+      <BuyerGuides locale={locale} />
 
       {/* Internal links + 9. RFQ CTA */}
       <section className="py-16 md:py-24 bg-gradient-to-br from-sky-brand to-sky-brand-dark">

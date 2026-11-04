@@ -9,7 +9,9 @@
     "start": "next start",
     "lint": "eslint",
     "indexnow": "node scripts/indexnow.mjs",
-    "geo:validate": "node scripts/validate-geo-content.mjs"
+    "geo:validate": "bun scripts/validate-geo-content.mjs",
+    "seo:validate": "node scripts/validate-seo-pages.mjs",
+    "guides:validate": "bun scripts/validate-buyer-guides.mjs"
   },
   "dependencies": {
     "@pixiv/three-vrm": "^3.5.1",

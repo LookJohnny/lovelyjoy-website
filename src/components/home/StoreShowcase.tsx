@@ -22,7 +22,7 @@ export default function StoreShowcase() {
   const locale = useLocale();
 
   return (
-    <section className="bg-bg-warm py-16 md:py-24">
+    <section className="overflow-x-clip bg-bg-warm py-16 md:py-24">
       <Container>
         <div className="grid gap-8 md:grid-cols-2 md:gap-10">
           {showcaseItems.map((item, i) => (

@@ -6,6 +6,9 @@
  * records, audit reports and certificates) remain business-controlled and are
  * shared with qualified buyers where publication is permitted.
  */
+const SAMPLE_WORKING_DAYS = { min: 7, max: 15 };
+const PRODUCTION_DAYS = { min: 30, max: 45 };
+
 export const COMPANY_FACTS = {
   foundedYear: 2003,
   factoryAreaSqm: 20_000,
@@ -20,6 +23,12 @@ export const COMPANY_FACTS = {
     { size: "35–50 cm", pcs: 1200 },
     { size: "over 50 cm", pcs: 800 },
   ],
-  sampleLeadTime: "7–15 working days",
-  productionLeadTime: "30–45 days after sample approval",
+  sampleLeadTime: `${SAMPLE_WORKING_DAYS.min}–${SAMPLE_WORKING_DAYS.max} working days`,
+  sampleLeadTimeZh: `${SAMPLE_WORKING_DAYS.min}–${SAMPLE_WORKING_DAYS.max} 个工作日`,
+  sampleLeadTimeEs: `${SAMPLE_WORKING_DAYS.min} a ${SAMPLE_WORKING_DAYS.max} días laborables`,
+  sampleLeadTimePt: `${SAMPLE_WORKING_DAYS.min} a ${SAMPLE_WORKING_DAYS.max} dias úteis`,
+  productionLeadTime: `${PRODUCTION_DAYS.min}–${PRODUCTION_DAYS.max} days after sample approval`,
+  productionLeadTimeZh: `确认样品后 ${PRODUCTION_DAYS.min}–${PRODUCTION_DAYS.max} 天`,
+  productionLeadTimeEs: `${PRODUCTION_DAYS.min} a ${PRODUCTION_DAYS.max} días después de aprobar la muestra`,
+  productionLeadTimePt: `${PRODUCTION_DAYS.min} a ${PRODUCTION_DAYS.max} dias após a aprovação da amostra`,
 } as const;

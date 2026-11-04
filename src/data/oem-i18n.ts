@@ -1,10 +1,9 @@
-// ─── OEM landing page copy — all 14 locales (P8) ────────────
-//
-// Full body translation of /[locale]/oem-plush-manufacturer. Numbers, cert
-// acronyms (BSCI/ISO 9001/ASTM F963/EN 71/CE/GB 6675), sizes and OEM/ODM stay
-// locale-neutral; everything else is professionally translated. Missing locales
-// fall back to English. The page's FAQPage/WebPage schema is built from `faqs`
-// and `webpageName` so structured data is localized too.
+import { COMPANY_FACTS } from './company-facts';
+import { getGeoProfile } from './geo-profile';
+import { getOemFaqs } from './manufacturing-answers';
+
+// EN/ZH buying conditions share the company profile's source. Other translated
+// dictionaries remain legacy content pending review; their routes are noindex.
 
 export type OemCopy = {
   metaTitle: string;
@@ -32,8 +31,7 @@ export type OemCopy = {
   casesCta: string;
   faqTitle: string;
   faqs: { q: string; a: string }[]; // 7
-  // On-page HTML comparison table (mirrors the table published in
-  // /public/llms.txt, which was previously invisible on the live site).
+  // Buyer confirmation checklist, not an unsupported competitor comparison.
   // EN/ZH only — other locales fall back to English via getOemCopy.
   comparison?: {
     title: string;
@@ -67,17 +65,17 @@ export const OEM_COPY: Record<string, OemCopy> = {
     ctaProducts: "View Products",
     breadcrumb: "Custom Plush Toy Manufacturer",
     intro:
-      "LovelyJoy is a Yiwu, China-based OEM/ODM plush toy manufacturer founded in 2003, operating a 20,000 sqm in-house factory with 300+ skilled workers and a 50+ person design team, an output capacity above 800,000 pieces per month, and exports to 70+ countries. We serve international wholesalers, importers, gift brands, retailers, and sourcing managers with one-stop production — design, sampling, material sourcing, mass production, quality control, and export — across custom stuffed animals, plush toys, mascot dolls, promotional plush, baby plush, festival plush, and licensed IP plush. MOQ is size-tiered: 3,600 pcs for plush under 20 cm, 2,400 pcs for 20–35 cm, 1,200 pcs for 35–50 cm, and 800 pcs for plush over 50 cm, with 7-15 day sampling and 30-45 day production lead times. The factory is BSCI and ISO 9001 certified, and products meet ASTM F963, EN 71, CE, and GB 6675 toy-safety standards.",
+      `${getGeoProfile('en').identity} This manufacturing service is for wholesalers, importers, gift brands and retailers planning custom stuffed animals, mascots or private-label plush. Start with artwork, finished size, quantity per design, intended age and sales market. The team reviews construction, materials, sampling, packaging and export arrangements before a quotation is finalized. Agree on sample approval, inspection criteria, product-specific testing and delivery responsibilities before authorizing production. Use the sourcing conditions below as planning inputs, not a guarantee of every product's compliance or a confirmed delivery slot.`,
     introCta: "Send your brief to request samples and a quote.",
     capTitle: "OEM/ODM Plush Toy Manufacturing Capabilities",
     capSub: "One-stop factory service from design to export",
     capabilities: [
-      { title: "OEM (Your Design)", desc: "Production to your exact artwork, tech pack, and material specs — full IP ownership stays with you." },
-      { title: "ODM (Our Design)", desc: "Our 50+ designer team takes you from concept to 3D rendering, shortening development." },
-      { title: "Private Label & Packaging", desc: "Hang tags, woven labels, color boxes and gift packaging produced in-house to brand spec." },
-      { title: "Certification & Compliance", desc: "BSCI / ISO 9001 factory; products meet ASTM F963 / EN 71 / CE / GB 6675." },
-      { title: "Scaled Capacity", desc: "20,000 sqm, 300+ workers, 800K+ pcs/month for stable large-order delivery." },
-      { title: "Export Logistics", desc: "FOB/CIF/DDP with customs, certificates of origin and freight — shipping to 70+ countries." },
+      { title: "OEM (Your Design)", desc: "Review your artwork, tech pack and materials, then approve the sample and production specification. Agree design rights separately." },
+      { title: "ODM Development", desc: `The published ${COMPANY_FACTS.designTeam}+ design and pattern-making team reviews concepts and sampling. Confirm deliverables, revisions and fees before starting.` },
+      { title: "Private Label & Packaging", desc: "Plan hang tags, woven labels and retail packaging. Confirm sourcing, color references, label information and approval samples." },
+      { title: "Document Verification", desc: "Review factory records and product-specific test requirements separately. Standard names do not establish that your product has passed testing." },
+      { title: "Production Planning", desc: `Published monthly capacity is ${COMPANY_FACTS.monthlyCapacity.toLocaleString('en-US')}+ pieces, not current availability. Confirm quantity, material readiness and the production slot.` },
+      { title: "Export Coordination", desc: "Agree on destination, trade terms, freight, export documentation, customs arrangements and delivery responsibilities for your project." },
     ],
     productCatTitle: "Plush Product Categories We Customize",
     productTypes: ["Plush toys", "Stuffed animals", "Mascot dolls", "Promotional plush", "Baby plush", "Festival plush", "IP / licensed plush"],
@@ -85,38 +83,28 @@ export const OEM_COPY: Record<string, OemCopy> = {
     processSub: "A transparent, trackable 7-step path",
     processSteps: ["Design brief", "Prototype", "Sample approval", "Material sourcing", "Mass production", "QC (5 stages)", "Export shipping"],
     qualityTitle: "Quality Control & Compliance",
-    qualitySub: "Verifiable certifications, not just logos",
+    qualitySub: "Check the entity, report scope and product match, not only a standard name",
     casesTitle: "Buyer Case Studies",
-    casesText: "See private-label and licensed-IP plush programs we've delivered for North American gift brands, cross-border sellers, and retail chains.",
+    casesText: "Explore the site's project examples to discuss your sourcing requirements. Request supporting project records and confirm permission to share client or character materials before relying on a reference.",
     casesCta: "View All Case Studies",
     faqTitle: "Sourcing FAQ",
-    faqs: [
-      { q: "What is your MOQ for custom plush toys?", a: "MOQ is size-tiered: 3,600 pcs for plush under 20 cm, 2,400 pcs for 20–35 cm, 1,200 pcs for 35–50 cm, and 800 pcs for plush over 50 cm — per design, published upfront." },
-      { q: "How long does sampling take?", a: "Sampling typically takes 7-15 working days including fabric sourcing, pattern making, sewing, and first-round QC. Simple modifications can be as fast as 5 days." },
-      { q: "Can you produce plush toys based on drawings or reference images?", a: "Yes. We accept design files, reference photos, hand sketches, or even verbal briefs; our 50+ in-house design team turns them into production-ready patterns and 3D renderings." },
-      { q: "Do you support private label packaging?", a: "Yes. Hang tags, woven labels, color boxes, poly bags, and shopping bags are all custom-designed and produced to your brand requirements." },
-      { q: "What compliance documents can you provide?", a: "Testing and documentation are matched to the product, target age, and destination market. Applicable ASTM F963/CPSIA, EN 71/CE, and GB 6675 reports plus factory-audit and quality-system records can be supplied to qualified buyers for verification." },
-      { q: "Can you ship internationally?", a: "Yes. We support FOB/CIF/DDP, handle export documentation, certificates of origin, and freight, and have shipped to 70+ countries." },
-      { q: "How do you control product quality?", a: "Five-stage QC (incoming material, cutting, in-process, 100% final inspection, pre-shipment audit), with a photo inspection report per order." },
-    ],
+    faqs: getOemFaqs('en'),
     finalTitle: "Start Your Custom Plush Project",
-    finalText: "Share your brief — our factory team responds within 24 hours.",
+    finalText: "Share your design, size, quantities, market and arrival deadline for a project-specific review.",
     finalBtn: "Send RFQ",
     links: ["Factory & Capability", "OEM / ODM Services", "Product Catalog", "Case Studies", "Sourcing FAQ", "Request a Quote"],
     comparison: {
-      title: "How does LovelyJoy compare to a typical plush toy factory?",
-      colFeature: "Feature",
-      colUs: "LovelyJoy",
-      colTypical: "Typical factory",
+      title: "What to Confirm Before Placing a Plush Order",
+      colFeature: "Purchasing decision",
+      colUs: "Published service scope",
+      colTypical: "Confirm for your project",
       rows: [
-        { feature: "In-house design team", us: "50+ designers", typical: "You bring the design" },
-        { feature: "Minimum order quantity", us: "Size-tiered, published upfront (800–3,600 pcs by size)", typical: "Unpublished — quote-dependent" },
-        { feature: "Free design for MOQ orders", us: "Included", typical: "$500–2,000 extra" },
-        { feature: "Sample cost", us: "Deducted from your order", typical: "Non-refundable" },
-        { feature: "International certifications", us: "BSCI · ISO 9001 · ASTM F963 · EN 71 · CE · GB 6675", typical: "1–2 typically" },
-        { feature: "Packaging design", us: "In-house", typical: "Outsourced" },
-        { feature: "Export logistics", us: "Full service (FOB/CIF/DDP)", typical: "FOB only" },
-        { feature: "Design-to-delivery time", us: "45–60 days", typical: "60–90 days" },
+        { feature: "Order quantity", us: "800–3,600 pcs per design, depending on finished size", typical: "Finished size, quantity per design and colorway allocation" },
+        { feature: "Sampling", us: `Typically ${COMPANY_FACTS.sampleLeadTime}`, typical: "Artwork readiness, materials, revision rounds and sample charges" },
+        { feature: "Mass production", us: `Typically ${COMPANY_FACTS.productionLeadTime}`, typical: "Approved specification, order quantity and production slot; freight is separate" },
+        { feature: "Private label and packaging", us: "Custom labels, hang tags and retail packaging", typical: "Approved artwork, required traceability information, packing method and cost" },
+        { feature: "Testing and documentation", us: "Product- and destination-specific review", typical: "Target age, market, applicable tests, report scope and current factory records" },
+        { feature: "Export delivery", us: "Export documentation and freight coordination", typical: "Destination, trade term, freight quote and arrival deadline" },
       ],
     },
     related: {
@@ -124,8 +112,8 @@ export const OEM_COPY: Record<string, OemCopy> = {
       items: [
         { href: "/yiwu-plush-factory", label: "Yiwu Plush Toy Factory", desc: "Our 20,000 sqm source factory in Yiwu — video tours, on-site audits, and FOB/EXW/DDP export." },
         { href: "/mascot-custom", label: "Corporate Mascot Plush", desc: "Turn a logo or 2D character into a huggable 3D plush mascot for events and brand merch." },
-        { href: "/gift-plush-custom", label: "Promotional & Gift Plush", desc: "Budget-tiered plush for event giveaways, holiday gift sets, and member rewards." },
-        { href: "/stuffed-animal-oem", label: "Private Label Stuffed Animal OEM", desc: "100% your-brand tags, labels, and packaging — with reorder consistency guaranteed." },
+        { href: "/gift-plush-custom", label: "Promotional & Gift Plush", desc: "Plan quantities, packaging and arrival dates for events, holiday gifts and member rewards." },
+        { href: "/stuffed-animal-oem", label: "Private Label Stuffed Animal OEM", desc: "Brand labels, retail packaging and reorder planning based on an approved product specification." },
         { href: "/plush-toy-oem", label: "Plush Toy OEM Process", desc: "How OEM production works step by step: MOQ, sampling, and lead times." },
         { href: "/plush-toy-manufacturer", label: "Factory-Direct Manufacturer Profile", desc: "Why we're a factory, not a trading company — credentials, capacity, and certifications." },
       ],
@@ -142,17 +130,17 @@ export const OEM_COPY: Record<string, OemCopy> = {
     ctaProducts: "查看产品",
     breadcrumb: "毛绒玩具定制工厂",
     intro:
-      "爱儿采 LovelyJoy 是位于中国浙江义乌的毛绒玩具 OEM/ODM 源头工厂，成立于 2003 年，拥有 20,000㎡ 自有厂房、300+ 熟练工人与 50+ 人设计团队，月产能 80 万件以上，产品出口 70+ 国家。我们为国际批发商、进口商、礼品与品牌方、零售连锁及采购经理提供从设计、打样、材料采购到大货生产、质检与出口的一站式定制服务，覆盖毛绒玩具、定制公仔与毛绒动物、企业吉祥物、促销毛绒、婴童毛绒、节庆毛绒以及 IP 授权毛绒等品类。起订量按尺寸分档：20cm 以下 3,600 件，20–35cm 2,400 件，35–50cm 1,200 件，50cm 以上 800 件，打样 7-15 天、大货 30-45 天。工厂通过 BSCI 与 ISO 9001 认证，产品满足 ASTM F963、EN 71、CE 与 GB 6675 玩具安全标准。",
+      `${getGeoProfile('zh').identity}本服务面向规划毛绒动物、企业吉祥物及私贴牌产品的批发商、进口商、礼品品牌和零售商。请先提供设计、成品尺寸、每款数量、目标年龄及销售市场，供团队审核结构、面料、打样、包装和出口安排。最终报价与量产批准前，应确认签样规格、检验标准、适用测试和交付责任。以下采购条件用于规划，不等于每款产品已合规或生产排期已经锁定。`,
     introCta: "立即提交需求获取样品与报价。",
     capTitle: "OEM/ODM 毛绒玩具制造能力",
     capSub: "从设计到出口的一站式工厂服务",
     capabilities: [
-      { title: "OEM 来图定制", desc: "按您的设计稿、技术包与材料规格精准生产，IP 完全归属您方。" },
-      { title: "ODM 设计开发", desc: "50+ 人设计团队从概念到 3D 效果图，缩短开发周期。" },
-      { title: "贴牌与包装", desc: "吊牌、织唛、彩盒、礼盒全程内制，统一品牌规范。" },
-      { title: "认证与合规", desc: "BSCI / ISO 9001 工厂，产品满足 ASTM F963 / EN 71 / CE / GB 6675。" },
-      { title: "规模化产能", desc: "20,000㎡ 厂房、300+ 工人、月产 80 万件+，承接大货稳定交付。" },
-      { title: "出口物流", desc: "FOB/CIF/DDP，报关、产地证、货代一站式，出口 70+ 国家。" },
+      { title: "OEM 来图定制", desc: "审核设计稿、技术包与材料要求，再确认样品和量产规格；设计权利需单独约定。" },
+      { title: "ODM 设计开发", desc: `公布的 ${COMPANY_FACTS.designTeam}+ 设计与打版人员团队可参与概念评估和打样；启动前确认交付物、修改轮次与费用。` },
+      { title: "贴牌与包装", desc: "规划吊牌、织标及零售包装，确认供货方式、色样、标签信息与审批样品。" },
+      { title: "文件核验", desc: "分别核验工厂文件和具体产品测试要求。标准名称本身不证明本项目产品已经通过测试。" },
+      { title: "生产规划", desc: `公布月产能为 ${COMPANY_FACTS.monthlyCapacity.toLocaleString('en-US')}+ 件，不等于当前可用排期；需确认订单数量、材料准备和生产时段。` },
+      { title: "出口协调", desc: "按项目确认目的地、贸易条款、运费、出口文件、清关安排和交付责任。" },
     ],
     productCatTitle: "可定制的毛绒产品品类",
     productTypes: ["毛绒玩具", "毛绒公仔/动物", "吉祥物公仔", "促销毛绒", "婴童毛绒", "节庆毛绒", "IP 授权毛绒"],
@@ -160,38 +148,28 @@ export const OEM_COPY: Record<string, OemCopy> = {
     processSub: "7 步透明可追踪",
     processSteps: ["设计简报", "打样原型", "样品确认", "材料采购", "批量生产", "质检 (5 道)", "出口发货"],
     qualityTitle: "质量控制与认证合规",
-    qualitySub: "可核验的认证，而非仅展示 Logo",
+    qualitySub: "核对主体、报告范围与产品对应关系，而不只看标准名称",
     casesTitle: "客户合作案例",
-    casesText: "查看我们为北美礼品品牌、跨境电商卖家与零售连锁完成的贴牌与 IP 毛绒项目。",
+    casesText: "可参考网站项目展示讨论采购需求。将某个案例用作采购依据前，请索取对应项目记录，并确认客户或角色资料的公开权限。",
     casesCta: "查看全部案例",
     faqTitle: "采购常见问题",
-    faqs: [
-      { q: "定制毛绒玩具的最小起订量（MOQ）是多少？", a: "起订量按尺寸分档：20cm 以下 3,600 件，20–35cm 2,400 件，35–50cm 1,200 件，50cm 以上 800 件（均为每款），下单前公开透明。" },
-      { q: "打样需要多久？", a: "打样周期通常为 7-15 个工作日，含面料采购、打版、缝制与首检。简单改款最快 5 天。" },
-      { q: "可以根据图纸或参考图生产吗？", a: "可以。我们接受设计稿、参考照片、手绘草图甚至口头描述，由 50+ 人设计团队转化为可生产的版型与 3D 效果图。" },
-      { q: "支持贴牌（Private Label）包装吗？", a: "支持。吊牌、织唛、彩盒、OPP 袋、购物袋均可按品牌要求定制设计与生产。" },
-      { q: "可以提供哪些合规文件？", a: "测试与文件将根据具体产品、目标年龄和销售市场逐项匹配。适用的 ASTM F963/CPSIA、EN 71/CE、GB 6675 报告，以及工厂审核和质量体系文件，可向合格买家提供核验。" },
-      { q: "可以国际发货吗？", a: "可以。支持 FOB/CIF/DDP，协助出口报关、产地证与货运，已出口 70+ 国家。" },
-      { q: "如何控制产品质量？", a: "5 道质检（来料/裁片/制程/成品 100% 全检/出货前抽检），每单附带带照片的检验报告。" },
-    ],
+    faqs: getOemFaqs('zh'),
     finalTitle: "开始您的毛绒玩具定制项目",
-    finalText: "提交设计或需求，工厂团队 24 小时内回复。",
+    finalText: "提交设计、尺寸、数量、销售市场及到货日期，开展项目需求审核。",
     finalBtn: "提交 RFQ",
     links: ["工厂实力", "OEM/ODM 服务", "产品目录", "客户案例", "采购常见问题", "获取报价"],
     comparison: {
-      title: "爱儿采与普通毛绒玩具工厂有什么区别？",
-      colFeature: "对比项",
-      colUs: "爱儿采 LovelyJoy",
-      colTypical: "普通工厂",
+      title: "下单前需要确认哪些采购条件？",
+      colFeature: "采购事项",
+      colUs: "已公布服务范围",
+      colTypical: "按项目确认",
       rows: [
-        { feature: "自有设计团队", us: "50+ 名设计师", typical: "需自带设计稿" },
-        { feature: "起订量", us: "按尺寸分档、公开透明（800–3,600 件）", typical: "不公开，需询价" },
-        { feature: "达到起订量免设计费", us: "包含", typical: "另收 $500–2,000" },
-        { feature: "样品费用", us: "从订单中抵扣", typical: "不予退还" },
-        { feature: "国际认证", us: "BSCI · ISO 9001 · ASTM F963 · EN 71 · CE · GB 6675", typical: "通常 1–2 项" },
-        { feature: "包装设计", us: "自有团队", typical: "外包" },
-        { feature: "出口物流", us: "全流程（FOB/CIF/DDP）", typical: "仅 FOB" },
-        { feature: "设计到交付周期", us: "45–60 天", typical: "60–90 天" },
+        { feature: "起订量", us: "按成品尺寸分档，每款 800–3,600 件", typical: "成品尺寸、每款数量及配色分配" },
+        { feature: "打样", us: `通常 ${COMPANY_FACTS.sampleLeadTimeZh}`, typical: "设计稿完整度、材料、修改轮次和样品费用" },
+        { feature: "大货生产", us: `通常为${COMPANY_FACTS.productionLeadTimeZh}`, typical: "签样规格、订单数量与排期；运输时间另计" },
+        { feature: "贴牌与包装", us: "定制织标、吊牌及零售包装", typical: "确认稿件、必要追溯信息、装箱方式及费用" },
+        { feature: "测试与文件", us: "按具体产品和销售市场审核", typical: "目标年龄、市场、适用测试、报告范围及有效工厂文件" },
+        { feature: "出口交付", us: "出口单证与货运协调", typical: "目的地、贸易条款、运费报价及到货截止日" },
       ],
     },
     related: {
@@ -199,8 +177,8 @@ export const OEM_COPY: Record<string, OemCopy> = {
       items: [
         { href: "/yiwu-plush-factory", label: "义乌毛绒玩具工厂", desc: "20,000㎡ 义乌源头厂房——支持视频看厂、现场验厂与 FOB/EXW/DDP 出口。" },
         { href: "/mascot-custom", label: "企业吉祥物定制", desc: "从 Logo 或 2D 形象开发可抱可送的 3D 毛绒吉祥物，适合活动与品牌周边。" },
-        { href: "/gift-plush-custom", label: "礼品毛绒玩具定制", desc: "活动赠品、节庆礼盒与会员礼品的三档预算定制方案。" },
-        { href: "/stuffed-animal-oem", label: "私贴牌 Stuffed Animal OEM", desc: "100% 客户品牌吊牌、织标与包装，补货一致性有保障。" },
+        { href: "/gift-plush-custom", label: "礼品毛绒玩具定制", desc: "规划活动赠品、节庆礼盒与会员礼品的数量、包装和到货日期。" },
+        { href: "/stuffed-animal-oem", label: "贴牌 Stuffed Animal OEM", desc: "按签样规格规划品牌标签、零售包装与后续补货。" },
         { href: "/plush-toy-oem", label: "毛绒玩具 OEM 代工流程", desc: "OEM 代工逐步详解：起订量、打样与生产周期。" },
         { href: "/plush-toy-manufacturer", label: "源头工厂实力档案", desc: "工贸一体、非贸易商——资质、产能与认证一览。" },
       ],

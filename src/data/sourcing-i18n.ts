@@ -1,4 +1,7 @@
-// ─── Sourcing Essentials copy — all 14 locales (P8) ─────────
+import { getGeoProfile } from './geo-profile';
+import { COMPANY_FACTS } from './company-facts';
+
+// ─── Sourcing Essentials copy ─────────
 //
 // The above-the-fold B2B sourcing band renders on every locale homepage and on
 // the OEM landing page. Numbers and certification acronyms are locale-neutral
@@ -11,10 +14,7 @@ export type SourcingCopy = {
   cards: { label: string; value: string }[];
   ctaSample: string;
   ctaQuote: string;
-  // Self-contained ~140-word prose paragraph in the 134–167-word range AI
-  // answer engines prefer to cite. The stat cards above are label:value
-  // fragments an LLM cannot lift as a sentence; this paragraph states the
-  // same facts as quotable prose. EN/ZH only — other locales fall back to EN.
+  // Shared, visible summary; other locales retain the existing English fallback.
   citable?: string;
 };
 
@@ -27,34 +27,30 @@ export const SOURCING_COPY: Record<string, SourcingCopy> = {
     subheadline:
       "OEM/ODM plush toys, stuffed animals, mascot dolls and custom soft toys for international wholesalers, importers, gift brands and retailers.",
     cards: [
-      { label: "MOQ", value: "<20cm 3,600 · 20–35cm 2,400 · 35–50cm 1,200 · >50cm 800 pcs" },
-      { label: "Sample Time", value: "7–15 days" },
-      { label: "Production Lead Time", value: "30–45 days" },
+      { label: "MOQ per design", value: "<20cm 3,600 · 20–35cm 2,400 · 35–50cm 1,200 · >50cm 800 pcs" },
+      { label: "Sample Time", value: COMPANY_FACTS.sampleLeadTime },
+      { label: "Production Lead Time", value: COMPANY_FACTS.productionLeadTime },
       { label: "Services", value: "OEM · ODM · Private Label" },
-      { label: "Certifications", value: CERTS },
+      { label: "Document Review", value: "Factory records + product-specific testing" },
       { label: "Location", value: "Yiwu, Zhejiang, China · Ships to 70+ countries" },
     ],
     ctaSample: "Request a Sample",
     ctaQuote: "Get OEM Quote",
-    citable:
-      "LovelyJoy (Yiwu Lebadi Toy Factory) is a custom plush toy manufacturer in Yiwu, Zhejiang, China, operating since 2003. MOQ is size-tiered: 3,600 pcs for plush under 20 cm, 2,400 pcs for 20–35 cm, 1,200 pcs for 35–50 cm, and 800 pcs for plush over 50 cm — each tier is published upfront so buyers can plan order volumes before requesting a quote. Pre-production samples take 7–15 working days, and mass production ships 30–45 days after sample approval. A 20,000-square-meter facility with more than 300 skilled workers produces over 800,000 plush units per month across OEM, ODM and private-label programs. The factory holds BSCI and ISO 9001 audits and manufactures to ASTM F963 (US), EN 71 (EU), CE and GB 6675 (China) toy-safety standards, exporting to 70+ countries for retail buyers including CVS, Burlington, Build-A-Bear, Kellytoy and Miniso.",
   },
   zh: {
     headline: "义乌毛绒玩具定制工厂",
     subheadline:
       "为全球批发商、进口商、礼品品牌与零售商提供毛绒玩具、公仔、吉祥物及定制软体玩具的 OEM/ODM 一站式制造服务。",
     cards: [
-      { label: "起订量 MOQ", value: "<20cm 3,600 · 20–35cm 2,400 · 35–50cm 1,200 · >50cm 800 件" },
-      { label: "打样周期", value: "7–15 天" },
-      { label: "大货交期", value: "30–45 天" },
+      { label: "每款起订量 MOQ", value: "<20cm 3,600 · 20–35cm 2,400 · 35–50cm 1,200 · >50cm 800 件" },
+      { label: "打样周期", value: COMPANY_FACTS.sampleLeadTimeZh },
+      { label: "大货交期", value: COMPANY_FACTS.productionLeadTimeZh },
       { label: "服务模式", value: "OEM · ODM · 贴牌定制" },
-      { label: "认证资质", value: CERTS },
+      { label: "文件核验", value: "工厂文件 + 具体产品适用测试" },
       { label: "工厂位置", value: "中国浙江义乌 · 出口 70+ 国家" },
     ],
     ctaSample: "申请样品",
     ctaQuote: "获取报价",
-    citable:
-      "爱儿采（义乌市乐芭迪玩具厂）是位于中国浙江义乌的毛绒玩具定制工厂，自 2003 年运营至今。起订量按尺寸分档：20cm 以下 3,600 件，20–35cm 2,400 件，35–50cm 1,200 件，50cm 以上 800 件，各档起订量在下单前公开透明。打样周期 7–15 个工作日，确样后 30–45 天完成大货生产。工厂占地 20,000 平方米，拥有 300 余名熟练工人，月产能超过 80 万件，提供 OEM、ODM 与贴牌定制服务。工厂通过 BSCI 与 ISO 9001 审核，产品符合 ASTM F963（美国）、EN 71（欧盟）、CE 及 GB 6675（中国）玩具安全标准，出口 70 多个国家，服务客户包括 CVS、Burlington、Build-A-Bear、Kellytoy 与名创优品等零售品牌。",
   },
   ja: {
     headline: "中国・義烏のぬいぐるみOEM/ODM製造工場",
@@ -225,7 +221,5 @@ export const SOURCING_COPY: Record<string, SourcingCopy> = {
 
 export function getSourcingCopy(locale: string): SourcingCopy {
   const copy = SOURCING_COPY[locale] ?? SOURCING_COPY.en;
-  // Field-level EN fallback: locales that don't translate optional fields
-  // (e.g. `citable`) still render the English version instead of nothing.
-  return { ...SOURCING_COPY.en, ...copy };
+  return { ...SOURCING_COPY.en, ...copy, citable: getGeoProfile(locale).summary };
 }
